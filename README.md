@@ -28,6 +28,19 @@ The output SHA-256 is:
 a9e77f65758233beb4fdfbc066d1f53085c9b8d4664e0fd900fe3779ffade9a7
 ```
 
+## Verification
+
+The writer explicitly encodes UTF-8 and writes bytes. Two runs, deleting
+`/output/entry.txt` between them, produced the following results:
+
+| Run | Characters | UTF-8 bytes | SHA-256 |
+| --- | --- | --- | --- |
+| 1 | 83 | 83 | `a9e77f65758233beb4fdfbc066d1f53085c9b8d4664e0fd900fe3779ffade9a7` |
+| 2 | 83 | 83 | `a9e77f65758233beb4fdfbc066d1f53085c9b8d4664e0fd900fe3779ffade9a7` |
+
+Both outputs contain exactly one sentence, one terminal period, and no trailing
+newline.
+
 ## License
 
 MIT; see [LICENSE](LICENSE).

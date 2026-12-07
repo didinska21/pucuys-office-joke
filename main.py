@@ -1,3 +1,5 @@
+"""Write the fixed entry for the One-Sentence Office Joke-Off."""
+
 from pathlib import Path
 
 
@@ -8,9 +10,10 @@ JOKE = (
 
 
 def main() -> None:
+    """Write exactly the joke's UTF-8 bytes, with no trailing newline."""
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(JOKE, encoding="utf-8")
+    output.write_bytes(JOKE.encode("utf-8"))
 
 
 if __name__ == "__main__":
